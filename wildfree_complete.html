@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新西兰徒步与小团队本地自然之旅｜野趣旅行 Wild Free</title>
+<meta name="description" content="野趣旅行 Wild Free，专注为华人家庭打造新西兰小团户外体验，由本地向导带领，感受最纯粹的自然与人文旅程。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest:#1c2b1a; --moss:#2d4a29; --fern:#4a6741; --sage:#7a9b72;
+  --gold:#b8975a; --sand:#d4b896; --cream:#fafaf7; --off:#f3f0e8;
+  --bark:#4a3728; --stone:#8c8278; --ink:#1a1a18; --mid:#3d3d38; --muted:#6b6b64;
+  --f-serif:'Cormorant Garamond','Noto Serif SC',serif;
+  --f-cn:'Noto Serif SC',serif;
+  --f-ui:'Jost','Noto Sans SC',sans-serif;
+  --f-body:'Noto Sans SC',sans-serif;
+  --top-h:70px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.7;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none;transition:color .2s}
+
+/* ── NAVBAR ── */
+.navbar{position:fixed;top:0;left:0;right:0;height:var(--top-h);background:rgba(28,43,26,.96);backdrop-filter:blur(10px);z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 5%;border-bottom:2px solid var(--gold);transition:all .3s}
+.nav-brand{display:flex;align-items:center;gap:12px}
+.nav-brand img{height:36px;width:auto;filter:brightness(10);opacity:.9}
+.nav-brand-txt{font-family:var(--f-cn);font-size:20px;font-weight:700;color:var(--cream);display:none}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-family:var(--f-ui);font-size:12.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);cursor:pointer;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--forest)!important;padding:8px 20px;border-radius:2px;font-weight:600}
+.nav-cta:hover{background:var(--sand)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{width:24px;height:2px;background:var(--cream);transition:all .3s}
+.mobile-menu{position:fixed;top:var(--top-h);right:-100%;width:280px;height:calc(100vh - var(--top-h));background:var(--forest);z-index:999;padding:40px;display:flex;flex-direction:column;gap:20px;transition:right .4s ease;border-left:1px solid rgba(184,151,90,.3)}
+.mobile-menu.open{right:0}
+.mobile-menu a{font-family:var(--f-cn);font-size:18px;color:var(--cream);border-bottom:1px solid rgba(250,250,247,.1);padding-bottom:10px}
+
+/* ── SHARED SECTION STYLES ── */
+section{padding:100px 5%;position:relative}
+.sec-header{text-align:center;margin-bottom:60px}
+.sec-eyebrow{font-family:var(--f-ui);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:12px}
+.sec-eyebrow::before,.sec-eyebrow::after{content:'';width:40px;height:1px;background:var(--gold)}
+.sec-title{font-family:var(--f-cn);font-size:clamp(28px,4vw,42px);font-weight:700;color:var(--forest);line-height:1.3}
+.sec-subtitle{font-family:var(--f-serif);font-size:18px;font-style:italic;color:var(--stone);margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 32px;font-family:var(--f-ui);font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;cursor:pointer;transition:all .3s;border:none}
+.btn-primary{background:var(--gold);color:var(--forest)}.btn-primary:hover{background:var(--sand);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--cream);border:1px solid rgba(250,250,247,.4)}.btn-outline:hover{background:rgba(250,250,247,.1);border-color:var(--cream);transform:translateY(-2px)}
+.btn-dark{background:var(--forest);color:var(--cream)}.btn-dark:hover{background:var(--moss)}
+.btn-gold-ol{background:transparent;color:var(--forest);border:1px solid var(--gold)}.btn-gold-ol:hover{background:var(--gold);color:var(--forest)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:var(--top-h);background:var(--forest);position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(28,43,26,.2) 0%,rgba(28,43,26,.6) 60%,rgba(28,43,26,.95) 100%),url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1800&q=85') center/cover no-repeat;background-color:var(--forest)}
+.hero-content{position:relative;z-index:2;width:100%;max-width:820px;margin:0 auto;text-align:center;padding:0 20px}
+.hero-h1{font-family:var(--f-cn);font-size:clamp(40px,6vw,72px);font-weight:700;color:var(--cream);line-height:1.15;margin-bottom:24px;text-shadow:0 4px 20px rgba(0,0,0,.3)}
+.hero-h1 em{font-family:var(--f-serif);font-style:italic;color:var(--gold);font-weight:400}
+.hero-desc{font-size:16px;color:rgba(250,250,247,.85);line-height:1.9;margin-bottom:40px;font-weight:300}
+.hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+/* Guide cards floating right in hero */
+.hero-guides{position:absolute;right:5%;bottom:80px;z-index:3;display:flex;flex-direction:column;gap:10px}
+.hgc{display:flex;align-items:center;gap:12px;background:rgba(250,250,247,.08);backdrop-filter:blur(14px);border:1px solid rgba(250,250,247,.13);padding:12px 16px;border-radius:3px;transition:all .3s;cursor:pointer;width:248px}
+.hgc:hover{background:rgba(250,250,247,.14);border-color:rgba(184,151,90,.5);transform:translateX(-4px)}
+.hgc-av{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);overflow:hidden;flex-shrink:0}
+.hgc-av img{width:100%;height:100%;object-fit:cover}
+.hgc-name{font-family:var(--f-cn);font-size:14px;font-weight:600;color:var(--cream);margin-bottom:2px}
+.hgc-role{font-family:var(--f-ui);font-size:10px;letter-spacing:.04em;color:var(--sand)}
+
+/* ── TRUST STRIP ── */
+.trust-strip{display:grid;grid-template-columns:repeat(5,1fr);background:var(--moss)}
+.trust-item{padding:32px 20px;text-align:center;border-right:1px solid rgba(250,250,247,.06)}
+.trust-item:last-child{border-right:none}
+.trust-num{font-family:var(--f-serif);font-size:36px;font-weight:600;color:var(--gold);line-height:1;margin-bottom:8px}
+.trust-label{font-family:var(--f-ui);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--cream)}
+
+/* ── WHY US ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1200px;margin:0 auto}
+.about-img{position:relative}
+.about-img img{width:100%;border-radius:3px;box-shadow:-20px 20px 0 var(--off)}
+.about-img::before{content:'';position:absolute;inset:-15px;border:1px solid var(--gold);z-index:-1}
+.about-text h3{font-family:var(--f-cn);font-size:28px;color:var(--forest);margin-bottom:24px;line-height:1.4}
+.about-list{margin-top:32px;display:flex;flex-direction:column;gap:20px}
+.about-list-item{display:flex;align-items:flex-start;gap:16px}
+.ali-icon{width:32px;height:32px;background:rgba(184,151,90,.1);color:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.ali-content h4{font-family:var(--f-cn);font-size:16px;color:var(--ink);margin-bottom:4px}
+.ali-content p{font-size:13px;color:var(--muted);font-weight:300}
+
+/* ── GUIDES OVERVIEW ── */
+.guides-sec{background:var(--forest);padding:100px 5%}
+.guides-sec .sec-title{color:var(--cream)}
+.guides-sec .sec-subtitle{color:var(--sand)}
+.guides-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;max-width:1400px;margin:60px auto 0}
+.gc{position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer;background:var(--moss)}
+.gc img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .4s;filter:saturate(.87)}
+.gc:hover img{transform:scale(1.06);filter:saturate(1)}
+.gc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(28,43,26,.95) 0%,rgba(28,43,26,.15) 55%,transparent 100%)}
+.gc-body{position:absolute;bottom:0;left:0;right:0;padding:24px 20px}
+.gc-tag{display:inline-block;font-family:var(--f-ui);font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border:1px solid rgba(184,151,90,.5);color:var(--gold);border-radius:2px;margin-bottom:8px}
+.gc-name{font-family:var(--f-cn);font-size:22px;font-weight:700;color:var(--cream);display:block;margin-bottom:2px}
+.gc-role{font-family:var(--f-ui);font-size:10px;letter-spacing:.04em;color:var(--sand);display:block;margin-bottom:10px}
+.gc-quote{font-size:12px;color:rgba(250,250,247,.6);font-style:italic;line-height:1.6;margin-bottom:10px;display:none}
+.gc:hover .gc-quote{display:block}
+.gc-chips{display:flex;gap:4px;flex-wrap:wrap}
+.gchip{font-family:var(--f-ui);font-size:9px;padding:2px 7px;border-radius:20px;background:rgba(250,250,247,.09);border:1px solid rgba(250,250,247,.14);color:rgba(250,250,247,.65)}
+
+/* ── GUIDE DETAIL ── */
+.guide-detail-sec{padding:0}
+.gd-panel{display:grid;grid-template-columns:5fr 7fr;min-height:80vh}
+.gd-panel.reverse{direction:rtl}
+.gd-panel.reverse>*{direction:ltr}
+.gd-photo{position:relative;overflow:hidden;background:var(--moss)}
+.gd-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.gd-photo-ov{position:absolute;inset:0;background:linear-gradient(to right,transparent 60%,rgba(250,250,247,.06) 100%)}
+.gd-panel.reverse .gd-photo-ov{background:linear-gradient(to left,transparent 60%,rgba(243,240,232,.06) 100%)}
+.gd-info{padding:72px 64px;display:flex;flex-direction:column;justify-content:center;background:var(--cream)}
+.gd-panel.reverse .gd-info{background:var(--off)}
+.gd-eyebrow{font-family:var(--f-ui);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.gd-eyebrow::before{content:'';width:24px;height:1px;background:var(--gold)}
+.gd-cn{font-family:var(--f-cn);font-size:clamp(48px,5.5vw,72px);font-weight:700;color:var(--forest);line-height:1;margin-bottom:4px}
+.gd-en{font-family:var(--f-serif);font-size:18px;font-style:italic;color:var(--stone);margin-bottom:24px}
+.id-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
+.id-tag{font-family:var(--f-ui);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:5px 13px;border-radius:2px;background:var(--cream);border:1px solid rgba(28,43,26,.12);color:var(--fern)}
+.gd-panel.reverse .id-tag{background:var(--off)}
+.gd-bio{font-size:14px;color:var(--mid);line-height:1.95;font-weight:300;max-width:500px;margin-bottom:24px}
+.gd-quote{border-left:3px solid var(--gold);padding-left:22px;margin-bottom:36px}
+.gd-qt{font-family:var(--f-serif);font-size:20px;font-style:italic;color:var(--forest);line-height:1.55;margin-bottom:6px}
+.gd-qa{font-family:var(--f-ui);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone)}
+.rl{font-family:var(--f-ui);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.rl::after{content:'';flex:1;height:1px;background:rgba(28,43,26,.1)}
+.rmini{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.rmc{display:flex;align-items:center;justify-content:space-between;background:var(--off);border:1px solid rgba(28,43,26,.07);border-radius:2px;padding:12px 14px;transition:all .2s;text-decoration:none}
+.gd-panel.reverse .rmc{background:var(--cream)}
+.rmc:hover{border-color:var(--sage);background:rgba(122,155,114,.07)}
+.rmc-name{font-family:var(--f-body);font-size:12px;color:var(--ink);margin-bottom:2px}
+.rmc-meta{font-family:var(--f-ui);font-size:9px;letter-spacing:.05em;color:var(--stone);text-transform:uppercase}
+.rmc-arr{color:var(--sage);font-size:12px}
+
+/* How it works (guide scheduling) */
+.hiw-sec{background:var(--forest);padding:80px 5%}
+.hiw-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;max-width:1200px;margin:0 auto}
+.hiw-title{font-family:var(--f-cn);font-size:clamp(24px,3vw,36px);font-weight:700;color:var(--cream);margin-bottom:12px;line-height:1.3}
+.hiw-sub{font-family:var(--f-serif);font-size:16px;font-style:italic;color:var(--sand);margin-bottom:28px}
+.hiw-body{font-size:14px;color:rgba(250,250,247,.7);line-height:1.95;font-weight:300;margin-bottom:24px}
+.hiw-note{background:rgba(184,151,90,.1);border:1px solid rgba(184,151,90,.22);border-radius:3px;padding:18px 22px;font-size:13px;color:var(--sand);line-height:1.7}
+.hiw-note strong{color:var(--gold);font-weight:600}
+.gmbox{background:rgba(255,255,255,.05);border:1px solid rgba(250,250,247,.1);border-radius:3px;padding:28px}
+.gm-lbl{font-family:var(--f-ui);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--sand);margin-bottom:18px}
+.gmr{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(250,250,247,.07)}
+.gmr:last-child{border-bottom:none}
+.gm-av{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--sage);overflow:hidden;flex-shrink:0;background:var(--moss);display:flex;align-items:center;justify-content:center}
+.gm-av img{width:100%;height:100%;object-fit:cover}
+.gm-name{font-family:var(--f-cn);font-size:13px;color:var(--cream);margin-bottom:4px}
+.gm-chips{display:flex;gap:4px;flex-wrap:wrap}
+.gmchip{font-family:var(--f-ui);font-size:9px;padding:2px 7px;border-radius:10px;background:rgba(122,155,114,.14);border:1px solid rgba(122,155,114,.25);color:var(--sage)}
+.gmchip.g{background:rgba(184,151,90,.1);border-color:rgba(184,151,90,.25);color:var(--gold)}
+
+/* ── ROUTES ── */
+.routes-sec{background:var(--off);padding:100px 5%}
+.route-filters{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:48px}
+.rfb{font-family:var(--f-ui);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:8px 18px;border:1px solid rgba(28,43,26,.18);background:transparent;color:var(--mid);cursor:pointer;border-radius:2px;transition:all .2s}
+.rfb:hover,.rfb.on{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+.rfb.gf{background:rgba(122,155,114,.07);border-color:var(--sage);color:var(--fern)}
+.rfb.gf:hover,.rfb.gf.on{background:var(--fern);color:var(--cream);border-color:var(--fern)}
+.dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1400px;margin:0 auto}
+.dest-card{position:relative;min-height:400px;border-radius:3px;overflow:hidden;background:var(--forest);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .3s,box-shadow .3s}
+.dest-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(28,43,26,.18)}
+.dest-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease;opacity:.9}
+.dest-card:hover img{transform:scale(1.05);opacity:1}
+.dest-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(28,43,26,.95) 0%,rgba(28,43,26,.4) 50%,rgba(28,43,26,.1) 100%);pointer-events:none}
+.dest-body{position:relative;z-index:2;padding:28px 22px}
+.dest-tag{display:inline-block;font-family:var(--f-ui);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(184,151,90,.5);padding:4px 10px;border-radius:2px;margin-bottom:12px;background:rgba(28,43,26,.3);backdrop-filter:blur(4px)}
+.dest-guide{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.dest-guide img{width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);object-fit:cover}
+.dest-guide span{font-family:var(--f-ui);font-size:10px;color:var(--sand);letter-spacing:.04em}
+.dest-title{font-family:var(--f-cn);font-size:22px;font-weight:700;color:var(--cream);margin-bottom:8px;line-height:1.3}
+.dest-desc{font-size:13px;color:rgba(250,250,247,.7);font-weight:300;line-height:1.6;margin-bottom:16px}
+.route-meta{display:flex;gap:7px;flex-wrap:wrap}
+.route-badge{font-family:var(--f-ui);font-size:10px;padding:3px 10px;border-radius:20px;background:rgba(250,250,247,.1);border:1px solid rgba(250,250,247,.2);color:var(--cream)}
+
+/* Full route table */
+.route-table-sec{background:var(--cream);padding:80px 5%}
+.rt-inner{max-width:1200px;margin:0 auto}
+.rt-group{margin-bottom:56px}
+.rt-group-title{font-family:var(--f-cn);font-size:20px;font-weight:700;color:var(--forest);margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--gold);display:inline-block}
+table.rtbl{width:100%;border-collapse:collapse;font-size:13px}
+.rtbl th{font-family:var(--f-ui);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);padding:10px 14px;background:var(--off);border-bottom:1px solid rgba(28,43,26,.1);text-align:left}
+.rtbl td{padding:12px 14px;border-bottom:1px solid rgba(28,43,26,.06);color:var(--mid)}
+.rtbl tr:hover td{background:rgba(122,155,114,.04)}
+.rtbl a{color:var(--fern);font-weight:500}.rtbl a:hover{color:var(--forest)}
+.diff{font-family:var(--f-ui);font-size:9px;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:2px}
+.easy{background:#E1F5EE;color:#0F6E56}
+.mid-diff{background:#FAEEDA;color:#854F0B}
+.gpill{display:inline-flex;align-items:center;gap:5px;font-family:var(--f-ui);font-size:9px;color:var(--fern);background:rgba(74,103,65,.07);padding:2px 8px;border-radius:20px;border:1px solid rgba(74,103,65,.15)}
+.gpill img{width:15px;height:15px;border-radius:50%;object-fit:cover}
+
+/* ── SAMPLE ITINERARY ── */
+.itinerary-sec{background:var(--cream)}
+.itinerary-wrap{max-width:1000px;margin:0 auto;background:var(--cream);border:1px solid rgba(28,43,26,.1);padding:60px;position:relative}
+.itinerary-hero{width:100%;height:300px;object-fit:cover;margin-bottom:40px;border-radius:2px}
+.timeline{position:relative;padding-left:32px;border-left:1px solid var(--gold)}
+.tl-item{position:relative;margin-bottom:40px}
+.tl-item:last-child{margin-bottom:0}
+.tl-dot{position:absolute;left:-38px;top:2px;width:13px;height:13px;background:var(--gold);border-radius:50%;border:3px solid var(--cream)}
+.tl-time{font-family:var(--f-serif);font-size:18px;font-weight:600;color:var(--forest);margin-bottom:6px}
+.tl-title{font-family:var(--f-cn);font-size:18px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.tl-desc{font-size:14px;color:var(--mid);font-weight:300;line-height:1.8}
+
+/* ── CUSTOM TRIP ── */
+.custom-sec{background:var(--forest);padding:100px 5%;color:var(--cream)}
+.custom-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;max-width:1200px;margin:0 auto}
+.custom-title{font-family:var(--f-cn);font-size:clamp(26px,3.5vw,40px);font-weight:700;color:var(--cream);line-height:1.3;margin-bottom:12px}
+.custom-sub{font-family:var(--f-serif);font-size:16px;font-style:italic;color:var(--sand);margin-bottom:28px}
+.custom-body{font-size:14px;color:rgba(250,250,247,.7);line-height:1.95;font-weight:300;margin-bottom:28px}
+.custom-points{display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
+.cp{display:flex;align-items:flex-start;gap:12px;font-size:13px;color:rgba(250,250,247,.75);line-height:1.6;font-weight:300}
+.cp::before{content:'—';color:var(--gold);flex-shrink:0;margin-top:2px}
+.ctype-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ct{background:rgba(255,255,255,.06);border:1px solid rgba(250,250,247,.1);border-radius:3px;padding:20px;transition:all .3s}
+.ct:hover{background:rgba(255,255,255,.1);border-color:rgba(184,151,90,.3)}
+.ct-icon{font-size:24px;margin-bottom:10px}
+.ct-title{font-family:var(--f-cn);font-size:16px;color:var(--cream);margin-bottom:6px}
+.ct-desc{font-size:12px;color:rgba(250,250,247,.55);line-height:1.6;font-weight:300}
+
+/* ── REVIEWS ── */
+.reviews{background:var(--forest);padding:100px 5%}
+.reviews .sec-title{color:var(--cream)}
+.reviews .sec-eyebrow{color:var(--sand)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1200px;margin:0 auto}
+.rev-card{background:rgba(250,250,247,.05);border:1px solid rgba(250,250,247,.1);padding:40px 32px;border-radius:3px;position:relative}
+.rev-card::before{content:'"';position:absolute;top:20px;right:24px;font-family:var(--f-serif);font-size:80px;line-height:1;color:rgba(184,151,90,.15)}
+.rev-stars{color:var(--gold);font-size:14px;letter-spacing:2px;margin-bottom:16px}
+.rev-text{font-family:var(--f-serif);font-size:16px;font-style:italic;color:rgba(250,250,247,.9);line-height:1.7;margin-bottom:24px}
+.rev-author{display:flex;align-items:center;gap:12px}
+.rev-av{width:40px;height:40px;border-radius:50%;background:var(--moss);display:flex;align-items:center;justify-content:center;font-family:var(--f-cn);font-weight:700;color:var(--gold);border:1px solid var(--gold);font-size:15px;flex-shrink:0}
+.rev-name{font-family:var(--f-cn);font-size:14px;font-weight:600;color:var(--cream)}
+.rev-route{font-family:var(--f-ui);font-size:10px;color:var(--sand);text-transform:uppercase;letter-spacing:.05em}
+/* Review screenshots */
+.rev-shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1200px;margin:48px auto 0}
+.rev-shots img{width:100%;border-radius:3px;border:1px solid rgba(250,250,247,.08)}
+
+/* ── FAQ ── */
+.faq-sec{padding:100px 5%}
+.faq-wrap{max-width:800px;margin:0 auto}
+.faq-item{border-bottom:1px solid rgba(28,43,26,.1)}
+.faq-q{padding:22px 0;font-family:var(--f-cn);font-size:18px;font-weight:600;color:var(--forest);cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:color .3s}
+.faq-q:hover{color:var(--gold)}
+.faq-icon{font-size:20px;color:var(--gold);transition:transform .3s;font-family:var(--f-ui)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease;font-size:14px;color:var(--mid);font-weight:300;line-height:1.85}
+.faq-item.active .faq-a{max-height:300px;padding-bottom:22px}
+.faq-item.active .faq-icon{transform:rotate(45deg)}
+.faq-item.active .faq-q{color:var(--fern)}
+
+/* ── CONTACT ── */
+.contact-sec{background:var(--off);padding:100px 5%}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:1100px;margin:0 auto;align-items:start}
+.contact-info h3{font-family:var(--f-cn);font-size:28px;color:var(--forest);margin-bottom:16px}
+.contact-info p{font-size:14px;color:var(--muted);font-weight:300;line-height:1.8;margin-bottom:32px}
+.ci-item{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.ci-icon{width:40px;height:40px;border-radius:50%;background:var(--cream);border:1px solid rgba(28,43,26,.1);display:flex;align-items:center;justify-content:center;color:var(--fern);font-size:16px;flex-shrink:0}
+.ci-text h5{font-family:var(--f-ui);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--stone);margin-bottom:4px}
+.ci-text a,.ci-text span{font-size:15px;color:var(--ink);font-weight:500}
+.form-box{background:var(--cream);padding:40px;border-radius:3px;box-shadow:0 10px 40px rgba(28,43,26,.06)}
+.fg{margin-bottom:18px}
+.fg label{display:block;font-family:var(--f-ui);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--stone);margin-bottom:8px}
+.fg input,.fg select,.fg textarea{width:100%;padding:13px 15px;border:1px solid rgba(28,43,26,.15);border-radius:2px;font-family:var(--f-body);font-size:14px;background:transparent;transition:border-color .3s;outline:none;-webkit-appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold)}
+.fg textarea{height:110px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* ── BLOG ── */
+.blog-sec{background:var(--cream);padding:100px 5%}
+.blog-featured{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1400px;margin:0 auto 24px}
+.bf{position:relative;overflow:hidden;border-radius:3px;background:var(--moss);text-decoration:none;display:block;aspect-ratio:16/9}
+.bf img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .4s;filter:saturate(.88)}
+.bf:hover img{transform:scale(1.04);filter:saturate(1)}
+.bf-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(28,43,26,.9) 0%,rgba(28,43,26,.15) 55%,transparent 100%)}
+.bf-body{position:absolute;bottom:0;left:0;right:0;padding:28px 26px}
+.bf-cat{font-family:var(--f-ui);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.bf-cat::before{content:'';width:16px;height:1px;background:var(--gold)}
+.bf-title{font-family:var(--f-cn);font-size:22px;font-weight:700;color:var(--cream);line-height:1.35;margin-bottom:8px}
+.bf-meta{font-family:var(--f-ui);font-size:10px;color:rgba(250,250,247,.5);letter-spacing:.05em}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1400px;margin:0 auto}
+.blog-card{background:var(--cream);border:1px solid rgba(28,43,26,.08);border-radius:3px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:all .3s}
+.blog-card:hover{box-shadow:0 10px 36px rgba(28,43,26,.1);transform:translateY(-3px)}
+.blog-img{height:210px;overflow:hidden;background:var(--moss)}
+.blog-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .4s;filter:saturate(.9)}
+.blog-card:hover .blog-img img{transform:scale(1.04);filter:saturate(1)}
+.blog-body{padding:20px 22px;flex:1;display:flex;flex-direction:column}
+.blog-cat{font-family:var(--f-ui);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.blog-cat::before{content:'';width:14px;height:1px;background:var(--gold)}
+.blog-title{font-family:var(--f-cn);font-size:16px;font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.45}
+.blog-exc{font-size:13px;color:var(--muted);line-height:1.7;font-weight:300;flex:1;margin-bottom:16px}
+.blog-meta{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:14px;border-top:1px solid rgba(28,43,26,.07)}
+.blog-date{font-family:var(--f-ui);font-size:10px;color:var(--stone);letter-spacing:.04em}
+.blog-read{font-family:var(--f-ui);font-size:10px;color:var(--fern);letter-spacing:.06em;text-transform:uppercase}
+.blog-more{text-align:center;margin-top:36px}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);color:rgba(250,250,247,.6);padding:80px 5% 40px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;max-width:1200px;margin:0 auto 60px}
+.ft-brand{font-family:var(--f-cn);font-size:22px;color:var(--cream);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.ft-brand img{height:32px;filter:brightness(0) invert(1);opacity:.8}
+.ft-desc{font-size:13px;line-height:1.8;max-width:300px}
+.ft-title{font-family:var(--f-ui);font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--gold);margin-bottom:20px}
+.ft-links{display:flex;flex-direction:column;gap:12px}
+.ft-links a{font-size:13px;transition:color .3s}.ft-links a:hover{color:var(--cream)}
+.footer-bottom{border-top:1px solid rgba(250,250,247,.1);padding-top:24px;text-align:center;font-family:var(--f-ui);font-size:11px;letter-spacing:.05em;max-width:1200px;margin:0 auto}
+
+/* ── FLOAT CTA ── */
+.float-cta{position:fixed;bottom:30px;right:30px;background:var(--gold);color:var(--forest);width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--f-cn);font-size:13px;font-weight:700;line-height:1.2;box-shadow:0 10px 25px rgba(28,43,26,.25);z-index:900;cursor:pointer;transition:transform .3s,background .3s;text-decoration:none}
+.float-cta:hover{transform:translateY(-5px);background:var(--sand)}
+
+/* ── TOAST ── */
+.toast{position:fixed;top:100px;left:50%;transform:translateX(-50%) translateY(-20px);background:var(--moss);color:var(--cream);padding:16px 32px;border-radius:4px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.2);opacity:0;visibility:hidden;transition:all .3s;z-index:2000;text-align:center;border:1px solid var(--gold)}
+.toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+
+/* ── SECTION DIVIDER ── */
+.sec-divider{height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);max-width:400px;margin:0 auto}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .guides-grid{grid-template-columns:1fr 1fr}
+  .gd-panel{grid-template-columns:1fr}
+  .gd-photo{height:50vw;min-height:300px}
+  .hiw-inner,.custom-inner{grid-template-columns:1fr;gap:48px}
+}
+@media(max-width:992px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .about-grid,.contact-grid,.blog-featured{grid-template-columns:1fr}
+  .dest-grid,.rev-grid{grid-template-columns:1fr 1fr}
+  .trust-strip{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-guides{display:none}
+  .ctype-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .dest-grid,.rev-grid,.footer-grid,.blog-grid,.rev-shots{grid-template-columns:1fr}
+  .guides-grid{grid-template-columns:1fr 1fr;gap:2px}
+  .rmini{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .ctype-grid{grid-template-columns:1fr}
+  section{padding:70px 5%}
+  .itinerary-wrap{padding:30px 20px}
+  .form-box{padding:24px}
+  .hero-h1{font-size:36px}
+  .float-cta{width:50px;height:50px;font-size:11px;bottom:20px;right:20px}
+  .rev-shots{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <span style="font-family:var(--f-cn);font-size:22px;font-weight:700;color:var(--cream);letter-spacing:.05em">野趣</span>
+    <span class="nav-brand-txt">野趣</span>
+    <span style="font-family:var(--f-cn);font-size:20px;font-weight:700;color:var(--cream)"> </span>
+  </div>
+  <div class="nav-links">
+    <a href="#why-us">品牌理念</a>
+    <a href="#guides">认识向导</a>
+    <a href="#routes">精选路线</a>
+    <a href="#custom">自由定制</a>
+    <a href="#faq">常见问题</a>
+    <a href="#blog">Blog</a>
+    <a href="#contact" class="nav-cta">预约定制</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <div style="text-align:right;cursor:pointer;color:var(--gold);font-size:24px;margin-bottom:16px" onclick="toggleMenu()">✕</div>
+  <a href="#why-us" onclick="toggleMenu()">品牌理念</a>
+  <a href="#guides" onclick="toggleMenu()">认识向导</a>
+  <a href="#routes" onclick="toggleMenu()">精选路线</a>
+  <a href="#custom" onclick="toggleMenu()">自由定制</a>
+  <a href="#faq" onclick="toggleMenu()">常见问题</a>
+  <a href="#blog" onclick="toggleMenu()">Blog</a>
+  <a href="#contact" style="color:var(--gold);border-bottom:none" onclick="toggleMenu()">预约定制</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="sec-eyebrow" style="color:var(--sand)">高端新西兰小团户外体验</div>
+    <h1 class="hero-h1">像本地人一样走入<br><em>新西兰自然</em></h1>
+    <p class="hero-desc">远离常规旅游打卡，跟随资深中英双语向导，深入森林、海岸与营地。我们为您提供全套专业装备，带您感受最纯粹、最私密的在地户外美学。</p>
+    <div class="hero-actions">
+      <a href="#guides" class="btn btn-primary">认识我们的向导</a>
+      <a href="#routes" class="btn btn-outline">探索精选路线</a>
+    </div>
+  </div>
+  <!-- Floating guide cards -->
+  <div class="hero-guides">
+    <div class="hgc" onclick="location.href='#guides'">
+      <div class="hgc-av"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&q=85" alt="TK" onerror="this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&q=80'"></div>
+      <div><div class="hgc-name">TK</div><div class="hgc-role">户外全能向导 · 野趣创始人</div></div>
+    </div>
+    <div class="hgc" onclick="location.href='#guides'">
+      <div class="hgc-av"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=85" alt="吴雯" onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&q=80'"></div>
+      <div><div class="hgc-name">吴雯</div><div class="hgc-role">自然教育 · 儿童生态</div></div>
+    </div>
+    <div class="hgc" onclick="location.href='#guides'">
+      <div class="hgc-av"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=800&q=85" alt="Hanneke" onerror="this.src='https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&q=80'"></div>
+      <div><div class="hgc-name">Hanneke 汉雯</div><div class="hgc-role">Local 向导 · 双语</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-item"><div class="trust-num">9+</div><div class="trust-label">专业双语向导</div></div>
+  <div class="trust-item"><div class="trust-num">21</div><div class="trust-label">精选独家路线</div></div>
+  <div class="trust-item"><div class="trust-num">100%</div><div class="trust-label">全套装备支持</div></div>
+  <div class="trust-item"><div class="trust-num">6+</div><div class="trust-label">年深耕经验</div></div>
+  <div class="trust-item"><div class="trust-num">2020</div><div class="trust-label">创立于新西兰</div></div>
+</div>
+
+<!-- ══ WHY US ══ -->
+<section id="why-us">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="sec-eyebrow" style="justify-content:flex-start">Why Us</div>
+      <h3>山野之趣，尽在野趣。<br>不止是旅行，更是回归自然的沉浸体验。</h3>
+      <p style="font-size:14px;color:var(--mid);font-weight:300;line-height:1.8">野趣由新西兰资深户外玩家创立。我们深知华人在海外探索自然时的痛点与需求，因此致力于打造兼具安全、舒适与深度的户外之旅。向导团队长居新西兰，熟悉每一条路、每一只鸟、每一段历史。</p>
+      <div class="about-list">
+        <div class="about-list-item"><div class="ali-icon">🗣️</div><div class="ali-content"><h4>中英双语，文化同频</h4><p>长居新西兰的华人向导团队，带您扫除语言障碍，深入了解毛利文化与本地生态故事。</p></div></div>
+        <div class="about-list-item"><div class="ali-icon">👥</div><div class="ali-content"><h4>坚持小团，私密专属</h4><p>拒绝大巴跟团游，专注家庭、挚友私密小团，行程灵活可调，照顾每位成员的节奏。</p></div></div>
+        <div class="about-list-item"><div class="ali-icon">⛺</div><div class="ali-content"><h4>拎包入住，全套装备</h4><p>从专业帐篷、睡袋到登山杖、防风衣，所有户外重型装备均由我们免费提供并运输。</p></div></div>
+        <div class="about-list-item"><div class="ali-icon">🛡️</div><div class="ali-content"><h4>安全合规，全程保障</h4><p>严格遵守新西兰环保部(DOC)法规，配备完善急救方案与商业保险，让您安心野趣。</p></div></div>
+      </div>
+    </div>
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=900&q=85"
+           alt="野趣户外体验"
+           onerror="this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=80'">
+    </div>
+  </div>
+</section>
+
+<!-- ══ GUIDES OVERVIEW ══ -->
+<section class="guides-sec" id="guides">
+  <div class="sec-header">
+    <div class="sec-eyebrow" style="color:var(--sand)">Meet Our Guides</div>
+    <h2 class="sec-title" style="color:var(--cream)">认识带你出发的人</h2>
+    <p class="sec-subtitle" style="color:var(--sand)">The people behind every journey</p>
+  </div>
+  <div class="guides-grid">
+    <div class="gc">
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&q=85" alt="TK" onerror="this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80'">
+      <div class="gc-ov"></div>
+      <div class="gc-body"><span class="gc-tag">户外全能</span><span class="gc-name">TK</span><span class="gc-role">森林徒步 · 亲子野营 · 野趣创始人</span><p class="gc-quote">"我带的不是路线，而是家庭的笑声和一起结伴同行有趣的心。"</p><div class="gc-chips"><span class="gchip">Pinnacles</span><span class="gchip">Dome Forest</span><span class="gchip">Waitomo</span><span class="gchip">+5条</span></div></div>
+    </div>
+    <div class="gc">
+      <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=85" alt="吴雯" onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80'">
+      <div class="gc-ov"></div>
+      <div class="gc-body"><span class="gc-tag">自然教育</span><span class="gc-name">吴雯</span><span class="gc-role">儿童生态体验 · 观鸟 · 植物鉴赏</span><p class="gc-quote">"真正的成长不在课堂，而在山野之间。自然是最好的学堂。"</p><div class="gc-chips"><span class="gchip">Devonport</span><span class="gchip">Tawharanui</span><span class="gchip">West Coast</span><span class="gchip">+6条</span></div></div>
+    </div>
+    <div class="gc">
+      <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=85" alt="Betty" onerror="this.src='https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&q=80'">
+      <div class="gc-ov"></div>
+      <div class="gc-body"><span class="gc-tag">SEL 心理</span><span class="gc-name">Betty</span><span class="gc-role">社会情感学习 · 旅程共感伙伴</span><p class="gc-quote">"真正好的旅行，是能被理解的期待和被回应的细节。"</p><div class="gc-chips"><span class="gchip">亲子定制</span><span class="gchip">研学路线</span></div></div>
+    </div>
+    <div class="gc">
+      <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=800&q=85" alt="Hanneke" onerror="this.src='https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=80'">
+      <div class="gc-ov"></div>
+      <div class="gc-body"><span class="gc-tag">Local 向导</span><span class="gc-name">Hanneke</span><span class="gc-role">本地资深 · 中英双语 · 文化融合</span><p class="gc-quote">"走野路，看风景，接地气，有彼此，共成长。"</p><div class="gc-chips"><span class="gchip">Rangitoto</span><span class="gchip">Wenderholm</span><span class="gchip">+4条</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GUIDE DETAIL: TK ══ -->
+<section class="guide-detail-sec" id="guide-tk">
+  <div class="gd-panel">
+    <div class="gd-photo">
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&q=85" alt="TK" onerror="this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=900&q=80'">
+      <div class="gd-photo-ov"></div>
+    </div>
+    <div class="gd-info">
+      <div class="gd-eyebrow">野趣创始向导</div>
+      <div class="gd-cn">TK</div>
+      <p class="gd-en">Outdoor Guide · Forest Walker · Founder</p>
+      <div class="id-tags"><span class="id-tag">户外全能向导</span><span class="id-tag">亲子徒步</span><span class="id-tag">森林野营</span><span class="id-tag">新西兰 6年+</span></div>
+      <p class="gd-bio">生活在新西兰多年的户外徒步野营达人，拥有丰富的亲子徒步与露营经验。对自然充满敬畏，对孩子有无限耐心，是每位小朋友眼中的"森林王"。他擅长发现有趣和新颖的隐藏路线，带领大家一路感受徒步真正的愉悦。</p>
+      <div class="gd-quote"><p class="gd-qt">"我带的不是路线，而是家庭的笑声和一起结伴同行有趣的心。"</p><span class="gd-qa">— TK · 野趣创始向导</span></div>
+      <p class="rl">TK 设计的路线</p>
+      <div class="rmini">
+        <a class="rmc" href="https://wildfree.co.nz/two-day-trip/tour-the-pinnacles/" target="_blank"><div><div class="rmc-name">Pinnacles 家庭两日游</div><div class="rmc-meta">两日游 · 森林</div></div><span class="rmc-arr">→</span></a>
+        <a class="rmc" href="https://wildfree.co.nz/two-day-trip/tour-waitomo/" target="_blank"><div><div class="rmc-name">Waitomo 营地露营</div><div class="rmc-meta">两日游 · 野营</div></div><span class="rmc-arr">→</span></a>
+        <a class="rmc" href="https://wildfree.co.nz/one-day-trip/moirs-hill-walkway-and-dome-forest-walkway/" target="_blank"><div><div class="rmc-name">Moirs/Dome 森林海湾</div><div class="rmc-meta">一日游 · 轻徒步</div></div><span class="rmc-arr">→</span></a>
+        <a class="rmc" href="https://wildfree.co.nz/one-day-trip/one-fantastic-day-in-hamilton/" target="_blank"><div><div class="rmc-name">Hamilton 人文自然游</div><div class="rmc-meta">一日游 · 城市</div></div><span class="rmc-arr">→</span></a>
+        <a class="rmc" href="https://wildfree.co.nz/one-day-trip/moris-dome-light-luxury/" target="_blank"><div><div class="rmc-name">Moirs/Dome 轻奢版</div><div class="rmc-meta">一日游 · 轻奢</div></div><span class="rmc-arr">→</span></a>
+        <a class="rmc" href="https://wildfree.co.nz/half-day-trip/western-springs-and-takapuna-trip/" target="_blank"><div><div class="rmc-name">Western Springs & Takapuna</div><div class="rmc-meta">半日游 · 亲子</div></div><span class="rmc-arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GUIDE DETAIL: 吴雯 ══ -->
+<section class="guide-detail-sec" id="guide-wuwen">
+  <div class="gd-panel reverse">
+    <div class="gd-photo">
+      <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=85" alt="吴雯" onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=900&q=80'">
+      <div class="gd-photo-ov"></div>
+    </div>
+    <div class="gd-info">
+      <div class="gd-eyebrow">自然教育向导</div>
+      <div class="gd-cn">吴雯</div>
+      <p class="gd-en">Nature Education · Ecological Designer</p>
+      <div class="id-tags"><span class="id-tag">自然教育</span><span class="id-tag">儿童生态</span><span class="id-tag">观鸟专家</span><span class="id-tag">植物鉴赏</span></div>
+      <p class="gd-bio">创办了秘境守护者、良渚自然学堂和果子星球；专注生态领域，可带领观鸟、植物鉴赏等活动；擅长设计适合儿童的生态课程，让每一次旅行也成为有意义的自然探索。</p>
+      <div class="gd-quote"><p class="gd-qt">"真正的成长不在课堂，而在山野之间。自然是最好的学堂。"</p><span class="gd-qa">— 吴雯 · 自然教育导师</span></div>
+      <p class="rl">吴雯 · 老朱 设计的路线</p>
+      <div class="rmini">
+        <a class="rmc" href="https://wildfree.co.nz/half-day-trip/pupuke/" target="_blank"><div><div class="rmc-name">Lake Pupuke 观鸟</div><div class="rmc-meta">半日游</div></div><span class="rmc-arr">→</span></a>
+        <a class="rmc" href="https://wildfree.co.nz/one-day-trip/devonport-city-walk/" target="_blank"><div><div class="rmc-name">Devonport City Walk</div><div class="rmc-meta">一日游 · 人文</div></div><span class="rmc-arr">→</span></a>
+        <a class="rmc" href="https://wildfree.co.nz/one-day-trip/tawharanui/" target="_blank"><div><div class="rmc-name">Tāwharanui 专业观鸟</div><div class="rmc-meta">一日游 · 生态</div></div><span class="rmc-arr">→</span></a>
+        <a class="rmc" href="https://wildfree.co.nz/one-day-trip/west-coast/" target="_blank"><div><div class="rmc-name">西海岸趣味游</div><div class="rmc-meta">一日游 · 海岸</div></div><span class="rmc-arr">→</span></a>
+        <a class="rmc" href="https://wildfree.co.nz/two-day-trip/wenderholm-two-days/" target="_blank"><div><div class="rmc-name">Wenderholm 两日游</div><div class="rmc-meta">两日游 · 自然</div></div><span class="rmc-arr">→</span></a>
+        <a class="rmc" href="https://wildfree.co.nz/two-day-trip/waipu-cove-two-days/" target="_blank"><div><div class="rmc-name">Waipu Cove 海滨游</div><div class="rmc-meta">两日游 · 海滨</div></div><span class="rmc-arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section class="hiw-sec">
+  <div class="hiw-inner">
+    <div>
+      <div class="sec-eyebrow" style="justify-content:flex-start;color:var(--sand)">排期说明</div>
+      <h2 class="hiw-title">向导设计路线，也灵活应对每次出行</h2>
+      <p class="hiw-sub">Routes shaped by guides, trips made for you</p>
+      <p class="hiw-body">野趣的每条路线，都由向导根据自己的专长和在地经验设计。TK 的路线偏森林徒步和野营，吴雯老朱的路线更注重人文生态与自然教育。<br><br>理想状态下，你选择的路线由原设计向导亲自带领。当向导临时有事，我们会安排同等经验的向导陪你出行，并提前告知——体验不变，人可能换个面孔。</p>
+      <div class="hiw-note"><strong>排期说明：</strong>所有路线均可预约，我们在确认时告知带队向导。如有特定向导偏好，欢迎备注说明，我们会尽力安排。</div>
+    </div>
+    <div class="gmbox">
+      <p class="gm-lbl">向导 · 路线对应关系</p>
+      <div class="gmr"><div class="gm-av"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80" alt=""></div><div><div class="gm-name">TK · 森林徒步系</div><div class="gm-chips"><span class="gmchip">Pinnacles</span><span class="gmchip">Dome</span><span class="gmchip">Waitomo</span><span class="gmchip">Hamilton</span><span class="gmchip">+3条</span></div></div></div>
+      <div class="gmr"><div class="gm-av"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt=""></div><div><div class="gm-name">吴雯 · 老朱 · 生态人文系</div><div class="gm-chips"><span class="gmchip">Devonport</span><span class="gmchip">Tawharanui</span><span class="gmchip">West Coast</span><span class="gmchip">+8条</span></div></div></div>
+      <div class="gmr"><div class="gm-av" style="font-size:18px;color:var(--stone)">⇄</div><div><div class="gm-name" style="color:rgba(250,250,247,.5)">弹性调配 · 提前告知</div><div class="gm-chips"><span class="gmchip g">任意路线</span><span class="gmchip g">同等体验</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ROUTES FEATURED ══ -->
+<section class="routes-sec" id="routes">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Signature Routes</div>
+    <h2 class="sec-title">选一条属于你的路</h2>
+    <p class="sec-subtitle">Every trail tells a different story</p>
+  </div>
+  <div class="route-filters">
+    <button class="rfb on" onclick="filterR(this,'all')">全部路线</button>
+    <button class="rfb" onclick="filterR(this,'half')">🌅 半日游</button>
+    <button class="rfb" onclick="filterR(this,'one')">🌿 一日游</button>
+    <button class="rfb" onclick="filterR(this,'two')">🏕 两日游</button>
+    <button class="rfb gf" onclick="filterR(this,'tk')">🌲 TK 的路线</button>
+    <button class="rfb gf" onclick="filterR(this,'wuwen')">🌸 吴雯·老朱 的路线</button>
+  </div>
+  <div class="dest-grid" id="rg">
+    <a class="dest-card" href="https://wildfree.co.nz/two-day-trip/tour-the-pinnacles/" target="_blank" data-d="two" data-g="tk">
+      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&q=80" alt="Pinnacles" onerror="this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80'">
+      <div class="dest-body"><span class="dest-tag">两日沉浸游</span><div class="dest-guide"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80" alt=""><span>向导 TK</span></div><h3 class="dest-title">The Pinnacles 家庭两日游</h3><p class="dest-desc">深入科罗曼德半岛，攀登山顶，在星空下的木屋过夜，体验最具挑战性的亲子路线。</p><div class="route-meta"><span class="route-badge">难度: 中等</span><span class="route-badge">2天1夜</span><span class="route-badge">适合亲子</span></div></div>
+    </a>
+    <a class="dest-card" href="https://wildfree.co.nz/two-day-trip/tour-waitomo/" target="_blank" data-d="two" data-g="tk">
+      <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=700&q=80" alt="Waitomo" onerror="this.src='https://images.unsplash.com/photo-1448375240586-882707db888b?w=800&q=80'">
+      <div class="dest-body"><span class="dest-tag">两日沉浸游</span><div class="dest-guide"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80" alt=""><span>向导 TK</span></div><h3 class="dest-title">Waitomo 优质营地私密露营</h3><p class="dest-desc">探访萤火虫洞穴，夜晚驻扎在群星璀璨的私人优质营地，全套装备由野趣准备。</p><div class="route-meta"><span class="route-badge">难度: 极简</span><span class="route-badge">2天1夜</span><span class="route-badge">适合家庭</span></div></div>
+    </a>
+    <a class="dest-card" href="https://wildfree.co.nz/one-day-trip/tawharanui/" target="_blank" data-d="one" data-g="wuwen">
+      <img src="https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?w=700&q=80" alt="Tawharanui" onerror="this.src='https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?w=800&q=80'">
+      <div class="dest-body"><span class="dest-tag">生态人文游</span><div class="dest-guide"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt=""><span>向导 吴雯</span></div><h3 class="dest-title">Tāwharanui 专业观鸟与摄影</h3><p class="dest-desc">漫步新西兰最重要的无捕食者保护区，白沙滩边寻找珍稀本土鸟类，儿童自然启蒙最佳课堂。</p><div class="route-meta"><span class="route-badge">难度: 简单</span><span class="route-badge">向导: 吴雯</span><span class="route-badge">包含摄影</span></div></div>
+    </a>
+    <a class="dest-card" href="https://wildfree.co.nz/one-day-trip/moris-dome-light-luxury/" target="_blank" data-d="one" data-g="tk">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=700&q=80" alt="Moirs Dome" onerror="this.src='https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80'">
+      <div class="dest-body"><span class="dest-tag">一日轻奢游</span><div class="dest-guide"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80" alt=""><span>向导 TK</span></div><h3 class="dest-title">Moirs / Dome 古树森林探秘（轻奢版）</h3><p class="dest-desc">穿越卡乌里古树林，俯瞰绝美海湾全景，精选当地餐厅午餐与专属自然生态讲解。</p><div class="route-meta"><span class="route-badge">难度: 简单</span><span class="route-badge">全天</span><span class="route-badge">含精选午餐</span></div></div>
+    </a>
+    <a class="dest-card" href="https://wildfree.co.nz/one-day-trip/devonport-city-walk/" target="_blank" data-d="one" data-g="wuwen">
+      <img src="https://images.unsplash.com/photo-1530521954074-e64f6810b32d?w=700&q=80" alt="Devonport" onerror="this.src='https://images.unsplash.com/photo-1530521954074-e64f6810b32d?w=800&q=80'">
+      <div class="dest-body"><span class="dest-tag">人文生态游</span><div class="dest-guide"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt=""><span>向导 吴雯</span></div><h3 class="dest-title">Devonport City Walk 维多利亚海湾</h3><p class="dest-desc">奥克兰最有韵味的海边小镇，维多利亚建筑与火山遗迹并存，文化生态双重视角漫游。</p><div class="route-meta"><span class="route-badge">难度: 简单</span><span class="route-badge">全天</span><span class="route-badge">城市人文</span></div></div>
+    </a>
+    <a class="dest-card" href="https://wildfree.co.nz/two-day-trip/wenderholm-two-days/" target="_blank" data-d="two" data-g="wuwen">
+      <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=700&q=80" alt="Wenderholm" onerror="this.src='https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&q=80'">
+      <div class="dest-body"><span class="dest-tag">两日自然游</span><div class="dest-guide"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt=""><span>向导 吴雯</span></div><h3 class="dest-title">Wenderholm 沉浸式自然两日游</h3><p class="dest-desc">奥克兰北部国家公园，登山徒步+皮划艇+私人营地，两天完全沉浸大自然怀抱。</p><div class="route-meta"><span class="route-badge">难度: 简单</span><span class="route-badge">2天1夜</span><span class="route-badge">含皮划艇</span></div></div>
+    </a>
+    <a class="dest-card" href="https://wildfree.co.nz/one-day-trip/rangitoto-devonport/" target="_blank" data-d="one" data-g="wuwen">
+      <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&q=80" alt="Rangitoto">
+      <div class="dest-body"><span class="dest-tag">火山岛探险</span><div class="dest-guide"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt=""><span>向导 吴雯</span></div><h3 class="dest-title">Rangitoto 火山岛 & Devonport</h3><p class="dest-desc">乘船登上奥克兰标志性火山岛，下午回 Devonport 小镇漫步，完美海岛与小镇组合。</p><div class="route-meta"><span class="route-badge">难度: 中等</span><span class="route-badge">全天</span><span class="route-badge">含渡轮</span></div></div>
+    </a>
+    <a class="dest-card" href="https://wildfree.co.nz/half-day-trip/pupuke/" target="_blank" data-d="half" data-g="wuwen">
+      <img src="https://images.unsplash.com/photo-1504006833117-8886a355efbf?w=700&q=80" alt="Pupuke" onerror="this.src='https://images.unsplash.com/photo-1444418776041-9c7e33cc5a9c?w=800&q=80'">
+      <div class="dest-body"><span class="dest-tag">半日观鸟游</span><div class="dest-guide"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt=""><span>向导 吴雯</span></div><h3 class="dest-title">Lake Pupuke 火山湖水上观鸟</h3><p class="dest-desc">火山湖 Pupuke 晨间观鸟体验，识别新西兰本土鸟类，自然爱好者最佳入门首选。</p><div class="route-meta"><span class="route-badge">难度: 简单</span><span class="route-badge">半天</span><span class="route-badge">亲子友好</span></div></div>
+    </a>
+    <a class="dest-card" href="https://wildfree.co.nz/one-day-trip/west-coast/" target="_blank" data-d="one" data-g="wuwen">
+      <img src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=800&q=80" alt="West Coast">
+      <div class="dest-body"><span class="dest-tag">海岸探索游</span><div class="dest-guide"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt=""><span>向导 吴雯</span></div><h3 class="dest-title">奥克兰西海岸趣味一日游</h3><p class="dest-desc">黑沙滩、冲浪海岸与原始丛林，体验奥克兰西海岸的壮阔原始风貌与文化故事。</p><div class="route-meta"><span class="route-badge">难度: 简单</span><span class="route-badge">全天</span><span class="route-badge">黑沙滩</span></div></div>
+    </a>
+  </div>
+  <div style="text-align:center;margin-top:48px">
+    <a href="#route-table" class="btn btn-gold-ol">查看全部 21 条路线 ↓</a>
+  </div>
+</section>
+
+<!-- ══ FULL ROUTE TABLE ══ -->
+<section class="route-table-sec" id="route-table">
+  <div class="sec-header">
+    <div class="sec-eyebrow">All Routes</div>
+    <h2 class="sec-title">完整路线手册</h2>
+    <p class="sec-subtitle">All 21 routes, every detail you need</p>
+  </div>
+  <div class="rt-inner">
+    <div class="rt-group">
+      <div class="rt-group-title">🌅 半日游路线（4条）</div>
+      <table class="rtbl"><thead><tr><th>路线名称</th><th>向导</th><th>难度</th><th>时长</th><th>详情</th></tr></thead><tbody>
+        <tr><td>Western Springs & Takapuna 亲子游乐场</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&q=85" onerror="this.remove()">TK</span></td><td><span class="diff easy">简单</span></td><td>半天</td><td><a href="https://wildfree.co.nz/half-day-trip/western-springs-and-takapuna-trip/" target="_blank">查看 →</a></td></tr>
+        <tr><td>Moirs Hill / Dome 轻徒步</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&q=85" onerror="this.remove()">TK</span></td><td><span class="diff easy">简单</span></td><td>半天</td><td><a href="https://wildfree.co.nz/moirs-hill-walkway-and-mahurangi-scenic-reserve/" target="_blank">查看 →</a></td></tr>
+        <tr><td>Lake Pupuke 水上观鸟</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=85" onerror="this.remove()">吴雯</span></td><td><span class="diff easy">简单</span></td><td>半天</td><td><a href="https://wildfree.co.nz/half-day-trip/pupuke/" target="_blank">查看 →</a></td></tr>
+        <tr><td>Devonport 半日 City Walk</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=85" onerror="this.remove()">吴雯</span></td><td><span class="diff easy">简单</span></td><td>半天</td><td><a href="https://wildfree.co.nz/half-day-trip/devonport-city-walk-halfday/" target="_blank">查看 →</a></td></tr>
+      </tbody></table>
+    </div>
+    <div class="rt-group">
+      <div class="rt-group-title">🌿 一日游路线（11条）</div>
+      <table class="rtbl"><thead><tr><th>路线名称</th><th>向导</th><th>难度</th><th>时长</th><th>详情</th></tr></thead><tbody>
+        <tr><td>Moirs/Dome 森林海湾轻松游</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&q=85" onerror="this.remove()">TK</span></td><td><span class="diff easy">简单</span></td><td>全天</td><td><a href="https://wildfree.co.nz/one-day-trip/moirs-hill-walkway-and-dome-forest-walkway/" target="_blank">查看 →</a></td></tr>
+        <tr><td>Moirs/Dome 轻奢版（含精选午餐）</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&q=85" onerror="this.remove()">TK</span></td><td><span class="diff easy">简单</span></td><td>全天</td><td><a href="https://wildfree.co.nz/one-day-trip/moris-dome-light-luxury/" target="_blank">查看 →</a></td></tr>
+        <tr><td>奥克兰周边亲子游乐场</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&q=85" onerror="this.remove()">TK</span></td><td><span class="diff easy">简单</span></td><td>全天</td><td><a href="https://wildfree.co.nz/one-day-trip/playground-around-auckland/" target="_blank">查看 →</a></td></tr>
+        <tr><td>Hamilton 奇妙一日游：从自然到人文</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&q=85" onerror="this.remove()">TK</span></td><td><span class="diff easy">简单</span></td><td>全天</td><td><a href="https://wildfree.co.nz/one-day-trip/one-fantastic-day-in-hamilton/" target="_blank">查看 →</a></td></tr>
+        <tr><td>Devonport City Walk（全天）</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=85" onerror="this.remove()">吴雯</span></td><td><span class="diff easy">简单</span></td><td>全天</td><td><a href="https://wildfree.co.nz/one-day-trip/devonport-city-walk/" target="_blank">查看 →</a></td></tr>
+        <tr><td>Wenderholm 登山徒步+皮划艇</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=85" onerror="this.remove()">吴雯</span></td><td><span class="diff easy">简单</span></td><td>全天</td><td><a href="https://wildfree.co.nz/one-day-trip/wenderholm-one-day-trip/" target="_blank">查看 →</a></td></tr>
+        <tr><td>Tāwharanui 专业观鸟&摄影游</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=85" onerror="this.remove()">吴雯</span></td><td><span class="diff easy">简单</span></td><td>全天</td><td><a href="https://wildfree.co.nz/one-day-trip/tawharanui/" target="_blank">查看 →</a></td></tr>
+        <tr><td>奥克兰西海岸趣味游</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=85" onerror="this.remove()">吴雯</span></td><td><span class="diff easy">简单</span></td><td>全天</td><td><a href="https://wildfree.co.nz/one-day-trip/west-coast/" target="_blank">查看 →</a></td></tr>
+        <tr><td>西海岸生态文化一日游</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=85" onerror="this.remove()">吴雯</span></td><td><span class="diff easy">简单</span></td><td>全天</td><td><a href="https://wildfree.co.nz/one-day-trip/west-coast-wild/" target="_blank">查看 →</a></td></tr>
+        <tr><td>Rangitoto 火山岛 & Devonport</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=85" onerror="this.remove()">吴雯</span></td><td><span class="diff mid-diff">中等</span></td><td>全天</td><td><a href="https://wildfree.co.nz/one-day-trip/rangitoto-devonport/" target="_blank">查看 →</a></td></tr>
+        <tr><td>观鸟 + 蜂蜜农场 + Matakana 市集</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=85" onerror="this.remove()">吴雯</span></td><td><span class="diff easy">简单</span></td><td>全天</td><td><a href="https://wildfree.co.nz/one-day-trip/tawharanui-honey-matakana/" target="_blank">查看 →</a></td></tr>
+      </tbody></table>
+    </div>
+    <div class="rt-group">
+      <div class="rt-group-title">🏕 两日游路线（6条）</div>
+      <table class="rtbl"><thead><tr><th>路线名称</th><th>向导</th><th>难度</th><th>时长</th><th>详情</th></tr></thead><tbody>
+        <tr><td>The Pinnacles 家庭两日游</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&q=85" onerror="this.remove()">TK</span></td><td><span class="diff mid-diff">中等</span></td><td>2天1夜</td><td><a href="https://wildfree.co.nz/two-day-trip/tour-the-pinnacles/" target="_blank">查看 →</a></td></tr>
+        <tr><td>Waitomo 优质营地露营</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&q=85" onerror="this.remove()">TK</span></td><td><span class="diff easy">简单</span></td><td>2天1夜</td><td><a href="https://wildfree.co.nz/two-day-trip/tour-waitomo/" target="_blank">查看 →</a></td></tr>
+        <tr><td>Wenderholm 沉浸式两日游</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=85" onerror="this.remove()">吴雯</span></td><td><span class="diff easy">简单</span></td><td>2天1夜</td><td><a href="https://wildfree.co.nz/two-day-trip/wenderholm-two-days/" target="_blank">查看 →</a></td></tr>
+        <tr><td>Pinnacles 轻装登顶两日游</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=85" onerror="this.remove()">吴雯</span></td><td><span class="diff easy">简单</span></td><td>2天1夜</td><td><a href="https://wildfree.co.nz/two-day-trip/the-pinnacles-easy-version/" target="_blank">查看 →</a></td></tr>
+        <tr><td>Waipu Cove 海滨两日自然体验</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=85" onerror="this.remove()">吴雯</span></td><td><span class="diff easy">简单</span></td><td>2天1夜</td><td><a href="https://wildfree.co.nz/two-day-trip/waipu-cove-two-days/" target="_blank">查看 →</a></td></tr>
+        <tr><td>Martins Bay & Tawharanui 两日自然体验</td><td><span class="gpill"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=85" onerror="this.remove()">吴雯</span></td><td><span class="diff easy">简单</span></td><td>2天1夜</td><td><a href="https://wildfree.co.nz/two-day-trip/martins-bay-tawharanui-two-days/" target="_blank">查看 →</a></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SAMPLE ITINERARY ══ -->
+<section class="itinerary-sec" id="itinerary">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Sample Itinerary</div>
+    <h2 class="sec-title">The Pinnacles 登顶两日游</h2>
+    <p class="sec-subtitle">科罗曼德半岛最壮丽的星空木屋之旅</p>
+  </div>
+  <div class="itinerary-wrap">
+    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=85"
+         alt="The Pinnacles 家庭行"
+         class="itinerary-hero"
+         onerror="this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80'">
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">Day 1 · 09:00 AM</div><h4 class="tl-title">市区接驳与装备清点</h4><p class="tl-desc">向导专车前往您的下榻处迎接。在出发前为您分发合身的背包、登山杖与雨衣，并进行安全简报。轻松出发，所有重型装备由野趣运输。</p></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">Day 1 · 13:00 PM</div><h4 class="tl-title">穿越贝壳杉峡谷</h4><p class="tl-desc">沿着历史悠久的伐木径开始徒步，途径悬索桥与清澈溪流，向导沿途讲解独特的温带雨林生态与毛利文化。</p></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">Day 1 · 17:30 PM</div><h4 class="tl-title">抵达山顶环保部木屋</h4><p class="tl-desc">卸下行囊，享用向导烹饪的暖心热汤。入夜后围坐火炉旁，走到阳台欣赏南半球毫无光污染的银河。</p></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">Day 2 · 06:00 AM</div><h4 class="tl-title">巅峰日出与返程</h4><p class="tl-desc">轻装攀登最后一段石阶，在 Pinnacles 顶峰迎接第一缕晨曦，俯瞰整个东西海岸线，随后享用早餐并轻松下山返回奥克兰。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CUSTOM TRIP ══ -->
+<section class="custom-sec" id="custom">
+  <div class="custom-inner">
+    <div>
+      <div class="sec-eyebrow" style="justify-content:flex-start;color:var(--sand)">Custom Trips</div>
+      <h2 class="custom-title">为你量身打造<br>专属户外旅程</h2>
+      <p class="custom-sub">Every journey, uniquely yours</p>
+      <p class="custom-body">我们的标准路线非常精彩，同时我们希望能够满足您的独特需求——无论是家庭的体能考量、孩子的兴趣点，还是企业团建的主题设定，野趣都能为您量身定制。</p>
+      <div class="custom-points">
+        <div class="cp">根据家人的体能和兴趣调整行程难度与节奏</div>
+        <div class="cp">探索某个您特别感兴趣的主题或地区（观鸟、摄影、露营）</div>
+        <div class="cp">享受完全私密的家庭或朋友小团专属体验</div>
+        <div class="cp">结合户外探险与文化参观、农场体验等特色活动</div>
+      </div>
+      <a href="#contact" class="btn btn-primary">咨询定制行程</a>
+    </div>
+    <div>
+      <div class="ctype-grid">
+        <div class="ct"><div class="ct-icon">👨‍👩‍👧‍👦</div><div class="ct-title">家庭亲子定制</div><div class="ct-desc">按家庭成员年龄和体能设计，老少咸宜，照顾每位成员需求</div></div>
+        <div class="ct"><div class="ct-icon">🎓</div><div class="ct-title">青少年研学</div><div class="ct-desc">结合新西兰自然生态与人文历史，为青少年打造学习型旅行</div></div>
+        <div class="ct"><div class="ct-icon">👥</div><div class="ct-title">朋友团私享</div><div class="ct-desc">专属私团体验，完全按照你们的节奏和偏好设计行程</div></div>
+        <div class="ct"><div class="ct-icon">🏢</div><div class="ct-title">商务团建</div><div class="ct-desc">为企业设计户外团建路线，在自然中增进团队凝聚力</div></div>
+      </div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(250,250,247,.1);border-radius:3px;padding:28px;margin-top:12px">
+        <p style="font-family:var(--f-ui);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:16px">简单四步 · 开启专属之旅</p>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:14px;font-size:13px;color:rgba(250,250,247,.7);font-weight:300"><span style="font-family:var(--f-serif);font-size:26px;color:var(--gold);font-weight:600;width:30px;flex-shrink:0">1</span>联系我们，告知需求与出行人数</div>
+          <div style="display:flex;align-items:center;gap:14px;font-size:13px;color:rgba(250,250,247,.7);font-weight:300"><span style="font-family:var(--f-serif);font-size:26px;color:var(--gold);font-weight:600;width:30px;flex-shrink:0">2</span>向导团队为您定制专属方案</div>
+          <div style="display:flex;align-items:center;gap:14px;font-size:13px;color:rgba(250,250,247,.7);font-weight:300"><span style="font-family:var(--f-serif);font-size:26px;color:var(--gold);font-weight:600;width:30px;flex-shrink:0">3</span>确认细节，完成预订</div>
+          <div style="display:flex;align-items:center;gap:14px;font-size:13px;color:rgba(250,250,247,.7);font-weight:300"><span style="font-family:var(--f-serif);font-size:26px;color:var(--gold);font-weight:600;width:30px;flex-shrink:0">4</span>出发！享受您的专属旅程</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ REVIEWS ══ -->
+<section class="reviews" id="reviews">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Guest Stories</div>
+    <h2 class="sec-title">真实的回声</h2>
+    <p class="sec-subtitle" style="color:var(--sand)">Words from those who walked with us</p>
+  </div>
+  <div class="rev-grid">
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"第一次带孩子在新西兰深度户外，TK非常耐心，全程照顾有加，还准备了热红茶和点心。孩子回来后天天吵着要再去山里找奇异鸟！"</p><div class="rev-author"><div class="rev-av">L</div><div><div class="rev-name">Li 小姐 / 上海</div><div class="rev-route">Pinnacles 家庭两日游</div></div></div></div>
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"吴雯老师的讲解让原本普通的徒步变成了一堂生动的自然大师课。认识了各种本土蕨类和鸟叫声。不用自己背睡袋简直太幸福了。"</p><div class="rev-author"><div class="rev-av">W</div><div><div class="rev-name">Wang 先生 / 北京</div><div class="rev-route">Tawharanui 观鸟游</div></div></div></div>
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"完美的朋友私享之旅！行程节奏极为舒适，营地的设施超乎想象的干净。向导准备的BBQ晚餐配上红酒，是这次新西兰之行的高光时刻。"</p><div class="rev-author"><div class="rev-av">C</div><div><div class="rev-name">Chen 女士 / 广州</div><div class="rev-route">Waitomo 营地露营</div></div></div></div>
+  </div>
+  <div class="rev-shots">
+    <img src="https://images.unsplash.com/photo-1533692328991-08159ff19fca?w=400&q=80" alt="" onerror="this.style.display='none'">
+    <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=400&q=80" alt="" onerror="this.style.display='none'">
+    <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=400&q=80" alt="" onerror="this.style.display='none'">
+    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80" alt="" onerror="this.style.display='none'">
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="faq-sec" id="faq">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Q &amp; A</div>
+    <h2 class="sec-title">常见问题解答</h2>
+    <p class="sec-subtitle">Your questions, answered with care</p>
+  </div>
+  <div class="faq-wrap">
+    <div class="faq-item active"><div class="faq-q" onclick="toggleFaq(this)">我没有任何户外经验，可以参加吗？<span class="faq-icon">+</span></div><div class="faq-a" style="padding-bottom:22px">绝对可以。我们许多路线（如半日游、营地露营、海湾轻徒步）难度标记为"简单"或"极简"，专为无经验者及家庭设计。向导会根据您的体能实时调整节奏。</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">徒步需要自己背很重的装备吗？<span class="faq-icon">+</span></div><div class="faq-a">不需要。除了 Pinnacles 这种需要在山顶过夜的路线需要背负少量个人物品（约5kg）外，绝大多数行程的重型装备都由车辆运输，您只需携带小巧的日用背包。</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">野趣提供哪些免费借用的装备？<span class="faq-icon">+</span></div><div class="faq-a">只要您提前告知尺寸需求，我们可免费提供：保暖睡袋、小型露营枕、高质量防风雨衣、40L/70L登山背包以及专业登山杖。在接您时带上即可。</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">行程包含餐饮吗？有特殊饮食要求怎么办？<span class="faq-icon">+</span></div><div class="faq-a">两日游路线通常包含营地早晚餐及徒步途中的热饮/点心；一日游根据套餐级别可能包含当地精选午餐。我们完全能满足素食、无麸质等饮食要求，只需在预订时备注即可。</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">遇到恶劣天气怎么办？<span class="faq-icon">+</span></div><div class="faq-a">安全始终是第一位的。向导会提前评估天气状况，若遇到极端恶劣天气，我们会提前与您沟通，免费为您改期或无损退款。一般的小雨在森林中别有一番风味，且我们提供优良雨具。</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">住宿环境是怎样的？<span class="faq-icon">+</span></div><div class="faq-a">两日游路线包含私人营地露营和环境保护部的木屋体验。私人营地具有优越地理位置、优质设施（厨房、洗衣房、浴室）；环境保护部小木屋干净干燥，有淡水、带床垫的双层床，是真正的 Kiwi 户外体验。</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">如何开启专属的家庭/公司包团定制？<span class="faq-icon">+</span></div><div class="faq-a">非常简单，只需填写下方的咨询表单，告知我们您的大致出行人数、时间以及兴趣偏好，我们的向导将在24小时内为您出具初步定制方案。</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">如果行程有变，可以取消或改期吗？<span class="faq-icon">+</span></div><div class="faq-a">我们理解生活有时会影响最完美的计划。如果您需要推迟或取消行程，我们将与您一起寻找替代日期，或安排您可能有权获得的退款。请阅读我们完整的 <a href="https://wildfree.co.nz/booking-terms-conditions/" target="_blank" style="color:var(--fern)">条款和条件</a>。</div></div>
+  </div>
+</section>
+
+<!-- ══ BLOG ══ -->
+<section class="blog-sec" id="blog">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Blog · 旅行日志</div>
+    <h2 class="sec-title">来自山野的故事</h2>
+    <p class="sec-subtitle">Stories, tips & moments from our guides</p>
+  </div>
+  <!-- Featured 2 -->
+  <div class="blog-featured">
+    <a class="bf" href="https://wildfree.co.nz/blog/" target="_blank">
+      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=80" alt="">
+      <div class="bf-ov"></div>
+      <div class="bf-body"><p class="bf-cat">徒步攻略</p><p class="bf-title">第一次带孩子去新西兰徒步，我们准备了什么？</p><p class="bf-meta">2025年10月 · TK 撰写</p></div>
+    </a>
+    <a class="bf" href="https://wildfree.co.nz/blog/" target="_blank">
+      <img src="https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?w=900&q=80" alt="">
+      <div class="bf-ov"></div>
+      <div class="bf-body"><p class="bf-cat">自然教育</p><p class="bf-title">带孩子认识新西兰的鸟儿：Tāwharanui 观鸟记录</p><p class="bf-meta">2025年9月 · 吴雯 撰写</p></div>
+    </a>
+  </div>
+  <!-- Blog grid -->
+  <div class="blog-grid">
+    <a class="blog-card" href="https://wildfree.co.nz/blog/" target="_blank"><div class="blog-img"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80" alt=""></div><div class="blog-body"><p class="blog-cat">路线推荐</p><p class="blog-title">The Pinnacles 全攻略：从零开始的亲子爬山指南</p><p class="blog-exc">第一次挑战 Pinnacles 的家庭，应该做哪些准备？TK 分享带了几十个家庭走过这条路的经验。</p><div class="blog-meta"><span class="blog-date">2025.08.15</span><span class="blog-read">阅读全文 →</span></div></div></a>
+    <a class="blog-card" href="https://wildfree.co.nz/blog/" target="_blank"><div class="blog-img"><img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80" alt=""></div><div class="blog-body"><p class="blog-cat">自然知识</p><p class="blog-title">新西兰最值得认识的 5 种本土鸟类</p><p class="blog-exc">Kiwi 之外，新西兰还有哪些让人惊叹的鸟类？吴雯老师带你认识这片土地上最特别的羽毛居民。</p><div class="blog-meta"><span class="blog-date">2025.07.22</span><span class="blog-read">阅读全文 →</span></div></div></a>
+    <a class="blog-card" href="https://wildfree.co.nz/blog/" target="_blank"><div class="blog-img"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt=""></div><div class="blog-body"><p class="blog-cat">露营入门</p><p class="blog-title">从未露营过？Waitomo 营地让你爱上星空下入睡</p><p class="blog-exc">野趣 Waitomo 两日游完整记录，从到达到离开，每一个细节你都不需要自己操心。</p><div class="blog-meta"><span class="blog-date">2025.06.10</span><span class="blog-read">阅读全文 →</span></div></div></a>
+  </div>
+  <div class="blog-more">
+    <a href="https://wildfree.co.nz/blog/" target="_blank" class="btn btn-gold-ol">前往官网查看全部文章 →</a>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section class="contact-sec" id="contact">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Contact Us</div>
+    <h2 class="sec-title">规划您的野趣之旅</h2>
+    <p class="sec-subtitle">We look forward to walking with you</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <img src="https://images.unsplash.com/photo-1527525443983-6e60c75fff46?w=900&q=85"
+           alt="野趣团队"
+           style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px;margin-bottom:32px"
+           onerror="this.src='https://images.unsplash.com/photo-1533692328991-08159ff19fca?w=800&q=80'">
+      <p>无论是咨询常规路线，还是希望我们为您的家庭量身定制专属新西兰户外行程，都欢迎随时与我们联络。我们期待与您在山野相见。</p>
+      <div class="ci-item"><div class="ci-icon">✉️</div><div class="ci-text"><h5>官方邮箱</h5><a href="mailto:nihao@wildfree.co.nz">nihao@wildfree.co.nz</a></div></div>
+      <div class="ci-item"><div class="ci-icon">📞</div><div class="ci-text"><h5>新西兰专线</h5><a href="tel:+64021776117">+64 021 776 117</a></div></div>
+      <div class="ci-item"><div class="ci-icon">📱</div><div class="ci-text"><h5>中国电话</h5><a href="tel:+8618042062387">+86 180 4206 2387</a></div></div>
+      <div class="ci-item"><div class="ci-icon">💬</div><div class="ci-text"><h5>微信咨询</h5><span>搜索手机号添加创始人微信</span></div></div>
+      <p style="margin-top:16px;font-size:13px"><a href="https://wildfree.co.nz/booking-terms-conditions/" target="_blank" style="color:var(--fern)">预订条款与退改政策 →</a></p>
+    </div>
+    <div class="form-box">
+      <form id="contactForm">
+        <div class="fg"><label>您的姓名 *</label><input type="text" required placeholder="如：李先生"></div>
+        <div class="form-row">
+          <div class="fg"><label>联系电话 / 微信 *</label><input type="text" required placeholder="方便联系的方式"></div>
+          <div class="fg"><label>电子邮箱</label><input type="email" placeholder="example@mail.com"></div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>计划出行日期</label><input type="text" placeholder="如：11月中旬"></div>
+          <div class="fg"><label>出行人数</label><input type="text" placeholder="如：2大1小"></div>
+        </div>
+        <div class="fg"><label>感兴趣的行程类型</label>
+          <select><option>请选择...</option><option>半日/一日轻徒步</option><option>两日营地露营</option><option>多日家庭深度定制</option><option>公司商务团建</option><option>青少年研学</option></select>
+        </div>
+        <div class="fg"><label>其他需求及问题</label><textarea placeholder="例如：我们需要借用雨衣和背包，队伍中有老人行动较缓..."></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;font-size:14px">发送咨询申请</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="ft-brand">
+        <span style="font-family:var(--f-cn);font-size:22px;font-weight:700;color:var(--cream);letter-spacing:.05em">野趣</span>
+        <span style="font-family:var(--f-ui);font-size:16px;letter-spacing:.1em;color:var(--gold)">WILD FREE</span>
+      </div>
+      <p class="ft-desc">创立于新西兰的华人户外体验品牌。我们深耕在地生态，坚持小团与双语向导，带您安全、从容地走入真正的中土世界。</p>
+    </div>
+    <div>
+      <div class="ft-title">认识向导</div>
+      <div class="ft-links">
+        <a href="#guide-tk">TK · 森林徒步</a>
+        <a href="#guide-wuwen">吴雯 · 自然教育</a>
+        <a href="#guides">Betty · SEL 心理</a>
+        <a href="#guides">Hanneke · Local</a>
+      </div>
+    </div>
+    <div>
+      <div class="ft-title">探索体验</div>
+      <div class="ft-links">
+        <a href="#routes">全天/半日徒步路线</a>
+        <a href="#routes">两日星空营地路线</a>
+        <a href="#custom">家庭亲子自然研学</a>
+        <a href="#custom">企业商务私享定制</a>
+      </div>
+    </div>
+    <div>
+      <div class="ft-title">客户支持</div>
+      <div class="ft-links">
+        <a href="#faq">常见问题解答</a>
+        <a href="https://wildfree.co.nz/booking-terms-conditions/" target="_blank">预订条款与退改政策</a>
+        <a href="#blog">旅行 Blog</a>
+        <a href="#contact">联系我们</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Wild Free New Zealand · wildfree.co.nz · All Rights Reserved.</span>
+  </div>
+</footer>
+
+<!-- FLOAT CTA -->
+<a href="#contact" class="float-cta">预约<br>定制</a>
+
+<!-- TOAST -->
+<div class="toast" id="toastMsg">感谢您的咨询！我们的向导将在24小时内与您联系。🎋</div>
+
+<script>
+// Mobile menu
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+document.addEventListener('click', e => {
+  const m = document.getElementById('mobileMenu');
+  if(m.classList.contains('open') && !m.contains(e.target) && !e.target.closest('.hamburger')) m.classList.remove('open');
+});
+
+// FAQ
+function toggleFaq(el){
+  const item = el.parentElement;
+  const wasActive = item.classList.contains('active');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+  if(!wasActive) item.classList.add('active');
+}
+
+// Route filter
+function filterR(btn, type){
+  document.querySelectorAll('.rfb').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('#rg .dest-card').forEach(c => {
+    const show = type==='all' ||
+      (type==='half'&&c.dataset.d==='half') ||
+      (type==='one'&&c.dataset.d==='one') ||
+      (type==='two'&&c.dataset.d==='two') ||
+      (type==='tk'&&c.dataset.g==='tk') ||
+      (type==='wuwen'&&c.dataset.g==='wuwen');
+    c.style.display = show ? 'flex' : 'none';
+  });
+}
+
+// Contact form
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = document.getElementById('toastMsg');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4000);
+});
+
+// Smooth navbar on scroll
+window.addEventListener('scroll', () => {
+  const nb = document.querySelector('.navbar');
+  if(window.scrollY > 60) nb.style.background = 'rgba(28,43,26,.99)';
+  else nb.style.background = 'rgba(28,43,26,.96)';
+});
+</script>
+</body>
+</html>
